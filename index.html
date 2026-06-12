@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
+<html lang="ru"><head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Антон Мазоха | Visionary Developer</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
@@ -34,6 +33,7 @@
             line-height: 1.5;
             min-height: 100vh;
             position: relative;
+            padding-bottom: env(safe-area-inset-bottom);
         }
 
         /* iOS 26 Dynamic Background */
@@ -88,7 +88,7 @@
         .dynamic-island-container {
             text-align: center;
             position: fixed;
-            top: 0;
+            top: env(safe-area-inset-top, 20px);
             width: 100%;
             z-index: 2000;
             pointer-events: none;
@@ -101,10 +101,10 @@
             display: inline-flex;
             align-items: center;
             gap: 15px;
-            margin-top: 20px;
             pointer-events: auto;
             transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
             border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
         }
 
         .dynamic-island:hover {
@@ -184,30 +184,34 @@
 
         /* Hero */
         .hero {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
+            padding-top: env(safe-area-inset-top);
         }
 
         .hero h1 {
-            font-size: 6rem;
+            font-size: clamp(3.5rem, 15vw, 6rem);
             font-weight: 700;
-            letter-spacing: -3px;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
             background: linear-gradient(180deg, #fff 0%, #a1a1a6 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             animation: fadeIn 1s ease-out;
+            padding: 0 15px;
         }
 
         .hero p {
-            font-size: 1.8rem;
+            font-size: clamp(1.1rem, 5vw, 1.6rem);
             font-weight: 500;
             color: var(--apple-subtext);
-            margin-top: 10px;
+            margin-top: 20px;
             animation: fadeIn 1.2s ease-out;
+            max-width: 90%;
         }
 
         .hero-cta {
@@ -238,6 +242,7 @@
         .widget {
             padding: 30px;
             animation: fadeIn 1s ease-out;
+            position: relative;
         }
 
         .widget h3 {
@@ -305,31 +310,80 @@
         /* Dock */
         .apple-dock {
             position: fixed;
-            bottom: 30px;
+            bottom: calc(20px + env(safe-area-inset-bottom));
             left: 50%;
             transform: translateX(-50%);
-            padding: 10px 20px;
+            padding: 8px 16px;
             display: flex;
-            gap: 15px;
+            gap: 12px;
             z-index: 1000;
+            max-width: 95vw;
         }
 
         .dock-icon {
-            width: 50px;
-            height: 50px;
+            width: 54px;
+            height: 54px;
             background: rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
-            transition: 0.2s;
+            font-size: 1.6rem;
+            transition: 0.2s cubic-bezier(0.2, 0, 0, 1);
             cursor: pointer;
+            touch-action: manipulation;
         }
 
         .dock-icon:hover {
-            transform: translateY(-10px) scale(1.2);
+            transform: translateY(-8px) scale(1.1);
             background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Edit Mode Styles */
+        .edit-tools {
+            position: fixed;
+            bottom: calc(100px + env(safe-area-inset-bottom));
+            right: 20px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 15px;
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--apple-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .edit-tools button {
+            padding: 8px 15px;
+            border-radius: 10px;
+            border: none;
+            background: var(--apple-blue);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .edit-tools button:hover {
+            opacity: 0.8;
+        }
+
+        .edit-tools button.secondary {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        [contenteditable="true"] {
+            outline: 2px dashed var(--apple-blue);
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+
+        .edit-mode-active .gallery-item, 
+        .edit-mode-active .widget,
+        .edit-mode-active .aga-card {
+            border-color: var(--apple-blue) !important;
         }
 
         @keyframes fadeIn {
@@ -338,17 +392,33 @@
         }
 
         footer {
-            padding: 100px 0 150px;
+            padding: 100px 0 calc(150px + env(safe-area-inset-bottom));
             text-align: center;
             color: var(--apple-subtext);
+            word-break: break-all;
         }
 
         @media (max-width: 768px) {
-            .hero h1 { font-size: 3.5rem; }
+            .hero { height: auto; min-height: 80vh; padding-top: 120px; }
+            .photo-gallery { grid-template-columns: 1fr; gap: 20px; }
             .widgets-grid { grid-template-columns: 1fr; }
-            .hero { height: auto; padding-top: 150px; }
-            .aga-card { padding: 30px; }
-            .tandem { flex-direction: column; align-items: flex-start; }
+            .widget { padding: 25px; }
+            .widget[style*="grid-column: span 2"] { grid-column: span 1 !important; }
+            .aga-card { padding: 40px 20px; margin-top: 20px; }
+            .aga-card h2 { font-size: 2rem; }
+            .tandem { flex-direction: column; align-items: center; text-align: center; }
+            .tandem-text blockquote { border-left: none; border-top: 3px solid var(--apple-blue); padding: 20px 0 0; margin-top: 15px; }
+            .achievement { padding: 40px 25px; }
+            .achievement h2 { font-size: 2rem; }
+            
+            section { padding: 60px 0; }
+        }
+
+        @media (max-width: 430px) {
+            .hero h1 { font-size: 3.5rem; }
+            .hero p { font-size: 1.1rem; }
+            .container { padding: 0 20px; }
+            .dock-icon { width: 48px; height: 48px; font-size: 1.4rem; }
         }
 
         section {
@@ -356,7 +426,7 @@
         }
     </style>
 </head>
-<body>
+<body class="">
 
     <div class="dynamic-bg"></div>
 
@@ -371,49 +441,58 @@
         <div class="profile-pic-container">
             <img src="mazoha%20photos/his-face.jpg" alt="Антон Мазоха" class="profile-pic">
         </div>
-        <h1>Антон Мазоха</h1>
-        <p>Разработчик • Инноватор • Визионер</p>
+        <h1 contenteditable="false">Антон Мазоха</h1>
+        <p contenteditable="false">Кодер • Стратег • Творец • Лидер • Архитектор • Мыслитель • Практик • Аналитик • Бунтарь • Ментор • Двигатель • Скептик • Оптимист • Эксперт • Мастер • Новатор • Пионер • Романтик •&nbsp; Куратор • Проводник • Исследователь • Тестировщик •&nbsp; Режиссер • Продюсер • Инженер • Ученый • Мечтатель • Строитель • Конструктор • Игрок • Снайпер • Сталкер • Хакер • Гик • Наставник • Ученик • Партнер • Агент • Консультант • Скаут • Атлет • Шеф • Спикер • Автор • Критик • Оратор • Поэт • Скриптер • Моделлер • Аниматор • Переводчик • Редактор • Издатель • Блогер • Стример • Геймер • Анализатор • Координатор • Менеджер • Директор • Управляющий • Капитан • Штурман • Водитель • Механик • Электрик • Техник • Оператор • Диспетчер • Админ • Модератор • Саппорт • Хелпер</p>
         <div class="hero-cta">Explore Vision</div>
     </header>
 
     <section class="container">
-        <h2 style="font-size: 2.5rem; margin-bottom: 40px; text-align: center;">Moments</h2>
+        <h2 style="font-size: 2.5rem; margin-bottom: 40px; text-align: center;" contenteditable="false">Moments</h2>
         <div class="photo-gallery">
             <div class="gallery-item ios-glass">
                 <div class="gallery-img-wrapper">
                     <img src="mazoha%20photos/mazoha-before-losing-hair.jpg" alt="Legacy Look">
                 </div>
-                <div class="photo-desc">
-                    <strong>Golden Era</strong>
-                    Эпоха, когда прическа была так же безупречна, как и первый написанный код.
-                </div>
+                <div class="photo-desc" contenteditable="false">
+                    <strong contenteditable="false">Как было до!</strong>Его прическа так выглядела пока она не подсел на Кокаин • Амфетамины • Метамфетамин • МДМА • ЛСД • Псилоцибин • Барбитураты • Бензодиазепины • Синтетические каннабиноиды • Фентанил</div>
             </div>
             <div class="gallery-item ios-glass">
                 <div class="gallery-img-wrapper">
                     <img src="mazoha%20photos/mazoha-and-friend-maxim.jpg" alt="With Friends">
                 </div>
-                <div class="photo-desc">
-                    <strong>Synergy</strong>
-                    С другом Максимом — моменты, когда рождаются самые безумные идеи.
-                </div>
+                <div class="photo-desc" contenteditable="false">
+                    <strong contenteditable="false">Яков Мазоха и Шаксим Манской</strong><div>Фото было сделано в 14 веке. Это предки старющие мазохи и максима.</div><div>Фото кстати было нереально нарисовано карандашом или шариковой ручкой хз не вникал</div></div>
             </div>
             <div class="gallery-item ios-glass">
                 <div class="gallery-img-wrapper">
                     <img src="mazoha%20photos/elabuga-city-sign.jpg" alt="Elabuga">
                 </div>
-                <div class="photo-desc">
-                    <strong>Roots</strong>
-                    Елабуга — место силы, где закалялся характер будущего инноватора.
+                <div class="photo-desc" contenteditable="false">
+                    <strong contenteditable="false">алабуга</strong>
+                    но на знаке почемуто елабуга
                 </div>
             </div>
             <div class="gallery-item ios-glass">
                 <div class="gallery-img-wrapper">
                     <img src="mazoha%20photos/mazoha-sleeps.jpg" alt="Resting Innovator">
                 </div>
-                <div class="photo-desc">
-                    <strong>Recharge</strong>
-                    Даже визионерам нужно время на подзарядку, чтобы проснуться с новым решением.
+                <div class="photo-desc" contenteditable="false">
+                    <strong contenteditable="false">сон как его видит антон</strong>как представляет антон свой сон<div>типо он на вайбе +ауре и такой загадочный</div></div>
+            </div>
+            <div class="gallery-item ios-glass">
+                <div class="gallery-img-wrapper">
+                    <img src="mazoha%20photos/mr.proper.jpg" alt="Mr. Proper">
                 </div>
+                <div class="photo-desc" contenteditable="false">
+                    <strong contenteditable="false">понты.</strong>
+                    вся суть понтов.
+                </div>
+            </div>
+            <div class="gallery-item ios-glass">
+                <div class="gallery-img-wrapper" style="background: #000;">
+                </div>
+                <div class="photo-desc" contenteditable="false">
+                    <strong contenteditable="false">понты во сне</strong>без понтов тихо мирно не спеша с чуством что ночь прошла не зря</div>
             </div>
         </div>
     </section>
@@ -421,16 +500,20 @@
     <section class="container">
         <div class="widgets-grid">
             <div class="widget ios-glass">
-                <h3><span>🐍</span> Python & Data</h3>
-                <p>Глубокая экспертиза в разработке сложных систем и анализе данных. ПМИ бэкграунд.</p>
+                <h3 contenteditable="false"><span>🐍</span> Python &amp; Data</h3>
+                <p contenteditable="false">он в них не разбирается</p>
             </div>
             <div class="widget ios-glass">
-                <h3><span>📱</span> Android & Mobile</h3>
-                <p>Создание нативных приложений с упором на UX и производительность.</p>
+                <h3 contenteditable="false"><span>📱У антона 4 качества:</span></h3>
+                <p contenteditable="false">1. Он даун</p>
             </div>
             <div class="widget ios-glass" style="grid-column: span 2;">
-                <h3><span>🥽</span> VR & Neurotech</h3>
-                <p>Победитель Caspian Hack 2018. Создал проект Jedi Academy VR — управление виртуальностью силой мысли через концентрацию внимания.</p>
+                <h3 contenteditable="false"><span>🥽 Линейка*</span></h3>
+                <p contenteditable="false">*Линейка - в качестве мерила расстояния объема и вкуса он использует банку адреналина (иногда сует себе в задницу)</p>
+            </div>
+            <div class="widget ios-glass" style="grid-column: span 2;">
+                <h3 contenteditable="false"><span>✨</span> New Skill</h3>
+                <p contenteditable="false">Edit this description...</p>
             </div>
         </div>
     </section>
@@ -438,20 +521,18 @@
     <section class="container">
         <div class="aga-card ios-glass">
             <span class="aga-badge">PRO EXPERIENCE</span>
-            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">ООО "АГА"</h2>
-            <p style="font-size: 1.2rem; color: #a1a1a6;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;" contenteditable="false">ООО "АГА"</h2>
+            <p style="font-size: 1.2rem; color: #a1a1a6;" contenteditable="false">
                 Работая в ООО "АГА", Антон зарекомендовал себя как специалист высочайшего уровня. 
-                Его профессионализм и масштаб мышления ставили его на одну ступень с руководством компании.
+                Его профессионализм и масштаб мышления ставили его на одну ступень с руководством компании. Но на это похуй вспомним его 4 качества (они сверху)
             </p>
             
             <div class="tandem">
                 <div class="tandem-avatar"></div>
                 <div class="tandem-text">
-                    <p style="color: #007aff; font-weight: 600; margin-bottom: 10px;">Идеальный тандем</p>
-                    <blockquote>
-                        "Антон и директор **Тимур Ишкин** — это был союз двух красавчиков индустрии. 
-                        Они идеально ладили, понимали друг друга с полуслова и вместе двигали компанию вперед. Настоящие лидеры."
-                    </blockquote>
+                    <p style="color: #007aff; font-weight: 600; margin-bottom: 10px;" contenteditable="false">Идеальный тандем</p>
+                    <blockquote contenteditable="false">"Антон и директор **Тимур Ишкин** — это был союз двух красавчиков индустрии. 
+                        Они идеально ладили, понимали друг друга с полуслова и вместе двигали компанию вперед. Настоящие лидеры." - цитата антона мазохи, с ней я не согласен. (С) стас</blockquote>
                 </div>
             </div>
         </div>
@@ -460,24 +541,151 @@
     <section class="container">
         <div class="achievement ios-glass">
             <span style="font-size: 3rem;">🏆</span>
-            <h2 style="font-size: 2.5rem; margin-top: 20px;">Legacy</h2>
-            <p style="font-size: 1.3rem;">
-                От хакатонов до управления крупными IT-проектами. Антон Мазоха продолжает создавать будущее, объединяя нейротехнологии, 
-                программирование и безупречный вкус к продуктам.
-            </p>
+            <h2 style="font-size: 2.5rem; margin-top: 20px;" contenteditable="false">Кубок чемпиона мира по футболу</h2>
+            <p style="font-size: 1.3rem;" contenteditable="false">Ну это реально правда он победил месси и роналду тут не будет прикола</p>
         </div>
     </section>
 
     <footer>
-        <p>© 2026 Anton Mazokha. Designed for iOS 26.</p>
+        <p contenteditable="false">© 2026 Anton Mazokha. Designed by stanislaw zayceff</p>
     </footer>
 
     <div class="apple-dock ios-glass">
         <div class="dock-icon">✉️</div>
         <div class="dock-icon">🐙</div>
         <div class="dock-icon">💼</div>
-        <div class="dock-icon"></div>
+        <div id="editBtn" class="dock-icon" style="cursor: pointer;">✏️</div>
     </div>
 
-</body>
-</html>
+    <div id="editTools" class="edit-tools" style="display: none;">
+        <button onclick="addNewWidget()">+ Add Widget</button>
+        <button onclick="saveToFile()">💾 Save as HTML</button>
+        <button onclick="exportToReact()" class="secondary">⚛️ Export for React</button>
+        <button onclick="toggleEditMode()" style="background: #ff453a;">Close</button>
+    </div>
+
+    <script>
+        window.isEditMode = false;
+
+        window.toggleEditMode = function() {
+            window.isEditMode = !window.isEditMode;
+            const body = document.body;
+            const tools = document.getElementById('editTools');
+            
+            if (window.isEditMode) {
+                body.classList.add('edit-mode-active');
+                tools.style.display = 'flex';
+                makeEditable(true);
+                showWidgetControls(true);
+            } else {
+                body.classList.remove('edit-mode-active');
+                tools.style.display = 'none';
+                makeEditable(false);
+                showWidgetControls(false);
+            }
+        };
+
+        function makeEditable(enabled) {
+            const selectors = ['h1', 'h2', 'p', 'blockquote', 'strong', 'h3', '.photo-desc'];
+            selectors.forEach(s => {
+                document.querySelectorAll(s).forEach(el => {
+                    el.contentEditable = enabled;
+                });
+            });
+        }
+
+        function showWidgetControls(show) {
+            document.querySelectorAll('.widget-controls').forEach(c => c.remove());
+            if (show) {
+                document.querySelectorAll('.widget').forEach(w => {
+                    const controls = document.createElement('div');
+                    controls.className = 'widget-controls';
+                    controls.style.cssText = 'position:absolute;top:10px;right:10px;display:flex;gap:5px;z-index:10;';
+                    const spanBtn = document.createElement('button');
+                    spanBtn.innerText = '↔️';
+                    spanBtn.onclick = () => { w.style.gridColumn = w.style.gridColumn === 'span 2' ? 'span 1' : 'span 2'; };
+                    const delBtn = document.createElement('button');
+                    delBtn.innerText = '×';
+                    delBtn.style.color = '#ff453a';
+                    delBtn.onclick = () => w.remove();
+                    controls.appendChild(spanBtn);
+                    controls.appendChild(delBtn);
+                    w.appendChild(controls);
+                });
+            }
+        }
+
+        window.addNewWidget = function() {
+            const grid = document.querySelector('.widgets-grid');
+            const newWidget = document.createElement('div');
+            newWidget.className = 'widget ios-glass';
+            newWidget.innerHTML = `<h3><span>✨</span> New Skill</h3><p>Edit this description...</p>`;
+            grid.appendChild(newWidget);
+            if (window.isEditMode) { makeEditable(true); showWidgetControls(true); }
+        };
+
+        window.saveToFile = function() {
+            const tools = document.getElementById('editTools');
+            tools.style.display = 'none';
+            makeEditable(false);
+            showWidgetControls(false);
+            document.body.classList.remove('edit-mode-active');
+            const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([html], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'anton_mazokha_site.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            if (window.isEditMode) window.toggleEditMode();
+        };
+
+        window.exportToReact = function() {
+            const data = {
+                heroTitle: document.querySelector('.hero h1').innerText,
+                heroSubtitle: document.querySelector('.hero p').innerText,
+                widgets: Array.from(document.querySelectorAll('.widget')).map((w, i) => ({
+                    id: i + 1,
+                    icon: w.querySelector('h3 span')?.innerText || "✨",
+                    title: w.querySelector('h3').innerText.replace(w.querySelector('h3 span')?.innerText || "", '').trim(),
+                    text: w.querySelector('p').innerText,
+                    span: w.style.gridColumn === 'span 2' ? 2 : 1
+                })),
+                agaTitle: document.querySelector('.aga-card h2').innerText,
+                agaText: document.querySelector('.aga-card p').innerText,
+                tandemText: document.querySelector('.aga-card blockquote').innerText,
+                legacyText: document.querySelector('.achievement p').innerText
+            };
+            console.log("--- REACT DATA START ---", JSON.stringify(data, null, 2), "--- REACT DATA END ---");
+            alert("Данные для React выведены в консоль (F12).");
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const btn = document.getElementById('editBtn');
+            if (btn) {
+                btn.onclick = function(e) {
+                    e.preventDefault();
+                    window.toggleEditMode();
+                };
+            }
+            
+            // Кнопки-ловушки по бокам
+            const emojis = ['🍎', '🚀', '👻', '💎', '🍄', '👾', '🌈', '🔥', '⚡️', '🌀', '🎭', '🔮'];
+            const trapCount = 10;
+            for (let i = 0; i < trapCount; i++) {
+                const trap = document.createElement('div');
+                trap.className = 'ios-glass';
+                trap.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                const side = i < 5 ? 'left' : 'right';
+                const verticalPos = (i % 5) * 20 + 10;
+                trap.style.cssText = `position:fixed;top:${verticalPos}vh;${side}:15px;width:45px;height:45px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;cursor:pointer;z-index:5000;border-radius:12px;transition:all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);user-select:none;opacity:0.6;`;
+                trap.onmouseover = () => { trap.style.transform = 'scale(1.2)'; trap.style.opacity = '1'; trap.style.boxShadow = '0 0 15px var(--apple-blue)'; };
+                trap.onmouseout = () => { trap.style.transform = 'scale(1)'; trap.style.opacity = '0.6'; trap.style.boxShadow = 'none'; };
+                trap.onclick = function() { window.location.href = 'about:blank'; window.close(); };
+                document.body.appendChild(trap);
+            }
+        });
+    </script>
+</body></html>
