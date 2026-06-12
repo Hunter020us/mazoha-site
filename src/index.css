@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --apple-bg: #000000;
+  --apple-card: rgba(28, 28, 30, 0.6);
+  --apple-text: #ffffff;
+  --apple-subtext: #8e8e93;
+  --apple-blue: #007aff;
+  --apple-glass: rgba(255, 255, 255, 0.08);
+  --apple-border: rgba(255, 255, 255, 0.15);
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ios-blur: blur(25px) saturate(180%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--apple-bg);
+  color: var(--apple-text);
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* iOS 26 Glassmorphism */
+.ios-glass {
+  background: var(--apple-glass);
+  backdrop-filter: var(--ios-blur);
+  -webkit-backdrop-filter: var(--ios-blur);
+  border: 1px solid var(--apple-border);
+  border-radius: 30px;
+}
+
+.dynamic-island {
+  background: #000;
+  border-radius: 25px;
+  padding: 10px 25px;
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  margin-top: 20px;
+}
+
+.dynamic-island:hover {
+  padding: 10px 45px;
+  transform: scale(1.05);
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.apple-symbol {
+  font-size: 24px;
+  opacity: 0.9;
+}
